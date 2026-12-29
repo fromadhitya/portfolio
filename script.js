@@ -155,6 +155,116 @@ if(player && typeof player.showModal === 'function'){
     lights.title = on ? 'Restore the lights' : 'Dim the lights'
   }
 
+  function playReel(film){
+    const video = document.createElement('video')
+    video.playsInline = true
+    video.controls = true
+    video.setAttribute('aria-label',film.name)
+    const bar = document.createElement('div')
+    bar.className = 'movie-controls'
+    bar.innerHTML = `
+      <button type="button" class="transport" aria-label="Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+      </button>
+      <span class="elapsed">0:00</span>
+      <input type="range" min="0" max="60" step="0.1" value="0" aria-label="Seek through showreel">
+      <span class="length">1:00</span>
+      <button type="button" class="sound" aria-label="Mute">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="2,9 6,9 12,4 12,20 6,15 2,15"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path d="m15 9 6 6m-6 0 6-6"/></svg>
+      </button>
+      <button type="button" class="expand" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/><path d="M9 4v5H3m18 0h-6V4M3 15h6v5m6 0v-5h6"/></svg>
+      </button>`
+    const play = bar.querySelector('.transport')
+    const sound = bar.querySelector('.sound')
+    const expand = bar.querySelector('.expand')
+    const seek = bar.querySelector('input')
+    const elapsed = bar.querySelector('.elapsed')
+    const length = bar.querySelector('.length')
+    const stamp = t => Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+    const state = (button,on,label) => {
+      button.classList.toggle('on',on)
+      button.setAttribute('aria-label',label)
+      button.title = label
+    }
+    function wake(){
+      clearTimeout(timer)
+      projection.classList.remove('quiet')
+      if(!video.paused) timer = setTimeout(()=>projection.classList.add('quiet'),2200)
+    }
+    function togglePlay(){
+      if(video.paused) video.play().catch(()=>{ if(video.isConnected) wake() })
+      else video.pause()
+    }
+    function update(){
+      const duration = Number.isFinite(video.duration) ? video.duration : 60
+      seek.max = duration
+      seek.value = video.currentTime
+      seek.style.setProperty('--played',(video.currentTime/duration)*100+'%')
+      elapsed.textContent = stamp(Math.floor(video.currentTime))
+      length.textContent = stamp(Math.round(duration))
+      seek.setAttribute('aria-valuetext',elapsed.textContent+' of '+length.textContent)
+    }
+    const fullscreen = () => {
+      const active = document.fullscreenElement === projection
+      state(expand,active,active?'Exit fullscreen':'Enter fullscreen')
+      wake()
+    }
+    expand.hidden = !(document.fullscreenEnabled && projection.requestFullscreen || video.webkitEnterFullscreen)
+    expand.onclick = async () => {
+      try {
+        if(document.fullscreenElement === projection) await document.exitFullscreen()
+        else if(document.fullscreenEnabled && projection.requestFullscreen) await projection.requestFullscreen()
+        else video.webkitEnterFullscreen()
+      } catch { video.controls = true; bar.hidden = true }
+    }
+    projection.onfullscreenchange = fullscreen
+    play.onclick = togglePlay
+    video.onclick = () => {
+      if(projection.classList.contains('quiet') && matchMedia('(pointer:coarse)').matches) wake()
+      else togglePlay()
+    }
+    sound.onclick = () => { video.muted = !video.muted }
+    video.onvolumechange = () => state(sound,video.muted,video.muted?'Unmute':'Mute')
+    seek.oninput = () => { video.currentTime = Number(seek.value); update(); wake() }
+    projection.onpointermove = projection.onfocusin = wake
+    projection.onkeydown = e => {
+      if(e.key===' ' && e.target===seek){ e.preventDefault(); togglePlay() }
+      wake()
+    }
+    video.onplay = () => { state(play,true,'Pause'); wake() }
+    video.onpause = () => { state(play,false,'Play'); wake() }
+    video.onended = () => { state(play,false,'Replay'); wake() }
+    video.ontimeupdate = video.onloadedmetadata = update
+    video.onwaiting = () => projection.classList.add('waiting')
+    video.onplaying = video.oncanplay = () => projection.classList.remove('waiting')
+    video.onerror = () => {
+      if(!video.isConnected) return
+      stopReel()
+      loading.hidden = false
+      loading.textContent = 'Playback failed. Open the MP4 above.'
+    }
+    loading.hidden = true
+    projection.classList.add('waiting')
+    projection.replaceChildren(video,bar)
+    video.controls = false
+    video.src = film.link.href
+    togglePlay()
+  }
+  function stopReel(){
+    const video = projection.querySelector('video')
+    if(!video) return
+    projection.onpointermove = projection.onfocusin = projection.onkeydown = projection.onfullscreenchange = null
+    projection.classList.remove('quiet','waiting')
+    video.remove()
+    video.onpause = video.onwaiting = video.oncanplay = video.onerror = null
+    video.pause()
+    video.removeAttribute('src')
+    video.load()
+    projection.replaceChildren()
+    clearTimeout(timer)
+  }
+
   function show(index){
     if(index === active) return
     active = index
@@ -166,6 +276,10 @@ if(player && typeof player.showModal === 'function'){
     direct.href = film.link.href
     player.style.setProperty('--still', 'url("'+film.poster+'")')
     films.forEach((item,i)=>item.button?.setAttribute('aria-pressed',String(i===index)))
+    direct.querySelector('span').textContent = film.solo ? 'Open MP4' : 'Open in Drive'
+    direct.title = film.solo ? 'Open original MP4' : 'Open in Google Drive'
+    direct.setAttribute('aria-label',direct.title+' in a new tab')
+    if(film.solo) return playReel(film)
     const frame = document.createElement('iframe')
     frame.title = film.name
     frame.allow = 'fullscreen; picture-in-picture; autoplay'
@@ -185,8 +299,9 @@ if(player && typeof player.showModal === 'function'){
 
   for(const link of document.querySelectorAll('.play, .art a, a[data-film]')){
     const url = new URL(link.href)
-    const id = url.pathname.match(/^\/file\/d\/([\w-]+)/)?.[1]
-    if(url.hostname !== 'drive.google.com' || !id) continue
+    const reel = link.classList.contains("reel-link") && url.pathname.endsWith(".mp4")
+    const id = reel ? "showreel" : url.pathname.match(/^\/file\/d\/([\w-]+)/)?.[1]
+    if(!reel && (url.hostname !== 'drive.google.com' || !id)) continue
     let index = films.findIndex(f=>f.id===id)
     if(index < 0){
       const card = link.closest('article')
@@ -229,6 +344,7 @@ if(player && typeof player.showModal === 'function'){
   })
   player.addEventListener('close', () => {
     clearTimeout(timer)
+    stopReel()
     projection.replaceChildren()
     active = -1
     dim(false)
