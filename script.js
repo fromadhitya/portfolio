@@ -35,7 +35,7 @@ const observer = new IntersectionObserver(entries => {
     observer.unobserve(entry.target)
   }
 })
-document.querySelectorAll('h2, #marketing article, .paper').forEach(el => observer.observe(el))
+document.querySelectorAll('main h2, #marketing article, .paper').forEach(el => observer.observe(el))
 
 const cover = document.querySelector('.hero')
 if (cover) {
@@ -137,42 +137,95 @@ const reveal = new IntersectionObserver(entries=>{
 },{threshold:.15})
 document.querySelectorAll('#monsoon,.stats,.timeline,#backstage img,.end').forEach(el=>reveal.observe(el))
 
-// Keep the original Drive links usable without JavaScript or with a modifier key.
+// The links remain usable without JavaScript and with modifier keys.
 const player = document.querySelector('#player')
 if(player && typeof player.showModal === 'function'){
-  const screen = player.querySelector('.screen')
+  const projection = player.querySelector('.projection')
   const title = player.querySelector('#movie')
   const direct = player.querySelector('.external')
-  let opener
+  const lights = player.querySelector('#lights')
+  const loading = player.querySelector('.loading')
+  const list = player.querySelector('.reel-list')
+  const films = []
+  let opener, active = -1, timer
+
+  function dim(on){
+    player.classList.toggle('dim',on)
+    lights.setAttribute('aria-pressed',String(on))
+    lights.title = on ? 'Restore the lights' : 'Dim the lights'
+  }
+
+  function show(index){
+    if(index === active) return
+    active = index
+    const film = films[index]
+    title.textContent = film.name
+    player.querySelector('#film-type').textContent = film.info
+    direct.href = film.link.href
+    player.style.setProperty('--still', 'url("'+film.poster+'")')
+    films.forEach((item,i)=>item.button.setAttribute('aria-pressed',String(i===index)))
+    const frame = document.createElement('iframe')
+    frame.title = film.name
+    frame.allow = 'fullscreen; picture-in-picture; autoplay'
+    frame.allowFullscreen = true
+    frame.src = 'https://drive.google.com/file/d/'+film.id+'/preview'
+    clearTimeout(timer)
+    loading.hidden = false
+    loading.textContent = 'Loading film…'
+    timer = setTimeout(()=>loading.textContent='Taking a while? Open in Drive ↗',10000)
+    frame.onload = () => {
+      if(frame !== projection.firstChild) return
+      clearTimeout(timer)
+      loading.hidden = true
+    }
+    projection.replaceChildren(frame)
+  }
+
   for(const link of document.querySelectorAll('.play, .art a, a[data-film]')){
-    const parts = new URL(link.href).pathname.split('/')
-    if(parts[1] !== 'file' || parts[2] !== 'd' || !parts[3]) continue
+    const url = new URL(link.href)
+    const id = url.pathname.match(/^\/file\/d\/([\w-]+)/)?.[1]
+    if(url.hostname !== 'drive.google.com' || !id) continue
+    let index = films.findIndex(f=>f.id===id)
+    if(index < 0){
+      const card = link.closest('article')
+      const name = link.dataset.film || card?.querySelector('h3')?.textContent || 'Showreel'
+      const info = card?.querySelector('small')?.textContent || 'Showreel · 01:00'
+      const poster = card?.querySelector('img')?.src || link.querySelector('img')?.src || 'cover.webp'
+      const button = document.createElement('button')
+      const label = document.createElement('span')
+      const image = new Image()
+      image.alt = ''
+      image.loading = 'lazy'
+      image.onerror = () => image.remove()
+      image.src = poster
+      label.textContent = name
+      button.append(image,label)
+      index = films.push({link,id,name,info,poster,button})-1
+      button.onclick = () => show(index)
+      list.append(button)
+    }
     link.setAttribute('aria-haspopup','dialog')
     link.addEventListener('click', event => {
       if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       event.preventDefault()
       opener = link
-      title.textContent = link.dataset.film || link.closest('article')?.querySelector('h3').textContent || 'Showreel'
-      direct.href = link.href
-      const frame = document.createElement('iframe')
-      frame.title = title.textContent
-      frame.allow = 'fullscreen; picture-in-picture'
-      frame.allowFullscreen = true
-      frame.src = 'https://drive.google.com/file/d/'+parts[3]+'/preview'
-      screen.replaceChildren(frame)
       cursor.style.opacity = 0
       player.showModal()
+      show(index)
+      updateWeather()
     })
   }
-  player.querySelector('button').onclick = () => player.close()
-  player.addEventListener('click', event => {
-    if(event.target !== player) return
-    const box = player.getBoundingClientRect()
-    if(event.clientX < box.left || event.clientX > box.right ||
-       event.clientY < box.top || event.clientY > box.bottom) player.close()
+  lights.onclick = () => dim(!player.classList.contains('dim'))
+  player.querySelector('#leave').onclick = () => player.close()
+  player.addEventListener('click',event=>{
+    if(event.target===player) player.close()
   })
   player.addEventListener('close', () => {
-    screen.replaceChildren()
+    clearTimeout(timer)
+    projection.replaceChildren()
+    active = -1
+    dim(false)
+    updateWeather()
     opener?.focus({preventScroll:true})
   })
 }
@@ -188,7 +241,7 @@ function updateWeather(){
   weatherButton.setAttribute('aria-label',weatherPaused ? 'Resume background motion' : 'Pause background motion')
   weatherButton.title = (weatherPaused ? 'Resume' : 'Pause') + ' wind, clouds, fog and rain'
   for(const scene of scenes){
-    scene.play(scene.visible && !weatherPaused && !document.hidden && !reduced.matches)
+    scene.play(scene.visible && !player?.open && !weatherPaused && !document.hidden && !reduced.matches)
   }
 }
 if(weatherButton){

@@ -5,7 +5,7 @@
 <meta name="description" content="Watch short films by Aravind Adhitya, explore his social campaigns in Chennai and read his fiction and character sketches. Based in Paris.">
 <meta name="theme-color" content="#101a1c">
 <meta property="og:image" content="https://aravindadhitya111.github.io/portfolio/cover.webp?v=14">
-<link rel="stylesheet" href="styles.css?v=24"><script defer src="script.js?v=24"></script><link rel="stylesheet" href="reader.css?v=7"><script defer src="reader.js?v=18"></script></head>
+<link rel="stylesheet" href="styles.css?v=25"><script defer src="script.js?v=25"></script><link rel="stylesheet" href="reader.css?v=7"><script defer src="reader.js?v=18"></script></head>
 <body>
 <div class="focus" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" stroke="currentColor" fill="none" stroke-width="1.6"/></symbol></svg>
@@ -33,7 +33,10 @@
 <div class="intro">
 <h1>Aravind<br>Adhitya<span>.</span></h1>
 <p>Filmmaker, writer &amp; digital marketer</p>
-<a class="play" href="https://drive.google.com/file/d/18Zda6qz7_jq5C-xPJsUC2_9Rd0AFkQ7W/view?usp=drive_link"><b>▶</b> Watch showreel</a>
+<a class="play reel-link" data-film="A Look Returned" href="https://drive.google.com/file/d/1RrcMQDeGC2ZR4RfCMnxHl73zyCOwfm2M/view?usp=sharing">
+  <span class="reel-still"><img src="look-returned.webp" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3v18l14-9z"/></svg></span>
+  <span>Watch showreel<span class="micro">A Look Returned · 01:00</span></span>
+</a>
 </div>
 <div class="lens micro">
   <div role="group" aria-label="Simulated camera lens" id="focal"><button aria-pressed="true">35mm</button><button aria-pressed="false">50mm</button><button aria-pressed="false">85mm</button></div>
@@ -159,9 +162,28 @@ Turn page →</button></div>
 <div class="details"><a href="mailto:aravindadhitya@outlook.com">aravindadhitya@outlook.com</a><a href="https://www.linkedin.com/in/aravind-adhitya-64a746255" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn ↗</a></div>
 <div class="row micro"><span>© Aravind Adhitya</span><a target="_blank" rel="noopener" href="https://github.com/aravindadhitya111">GitHub ↗</a><a href="marketing.html">Digital marketing ↗</a><a href="#entrance">Back to top ↑</a></div></footer>
 <dialog id="player" aria-labelledby="movie">
-<div class="playerbar"><h2 id="movie">Showreel</h2><button autofocus aria-label="Close video">×</button></div>
-<div class="screen"></div>
-<a class="external" target="_blank" rel="noopener">Open in Google Drive ↗</a>
+  <div class="room">
+    <div class="playerbar">
+      <div class="film-id" aria-live="polite" aria-atomic="true">
+        <div class="micro" id="film-type"></div>
+        <h2 id="movie">A Look Returned</h2>
+      </div>
+      <a class="external" target="_blank" rel="noopener noreferrer" aria-label="Open in Google Drive in a new tab" title="Open in Google Drive">
+        <span>Open in Drive</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+      <button id="lights" aria-pressed="false" aria-label="Lights down" title="Dim the lights">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+      </button>
+      <button id="leave" autofocus aria-label="Close video" title="Close video (Esc)">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="screen">
+      <div class="loading micro" role="status">Loading film…</div>
+      <div class="projection"></div>
+    </div>
+    <div class="reel-list" role="group" aria-label="Switch film"></div>
+  </div>
 </dialog>
 <dialog id="reader" aria-labelledby="booktitle">
 <div class="tools"><a id="source" target="_blank" rel="noopener">Original PDF ↗</a>
