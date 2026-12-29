@@ -508,3 +508,7 @@ footer .row{margin-top:42px}
 .projection.waiting:after{content:'';position:absolute;top:50%;left:50%;margin:-16px;pointer-events:none;width:28px;height:28px;border:2px solid #fff4;border-top-color:var(--accent);border-radius:50%;animation:reel-buffer 1s linear infinite}
 @keyframes reel-buffer{to{transform:rotate(360deg)}}
 @media(max-width:480px){.movie-controls{padding:10px 4px 0;font-size:11px}}
+
+#player.solo:has(.expanded) .screen{position:fixed;inset:0;aspect-ratio:auto;z-index:5}
+#player.solo:has(.expanded) .playerbar{visibility:hidden}
+.projection.expanded .movie-controls{padding-bottom:max(5px,env(safe-area-inset-bottom))}

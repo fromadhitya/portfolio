@@ -206,17 +206,30 @@ if(player && typeof player.showModal === 'function'){
       seek.setAttribute('aria-valuetext',elapsed.textContent+' of '+length.textContent)
     }
     const fullscreen = () => {
-      const active = document.fullscreenElement === projection
+      const active = document.fullscreenElement === projection || projection.classList.contains('expanded')
       state(expand,active,active?'Exit fullscreen':'Enter fullscreen')
       wake()
     }
-    expand.hidden = !(document.fullscreenEnabled && projection.requestFullscreen || video.webkitEnterFullscreen)
+    function fillWindow(on){
+      projection.classList.toggle('expanded',on)
+      player.querySelector('.playerbar').inert = on
+      fullscreen()
+      if(on) expand.focus({preventScroll:true})
+    }
+    player.oncancel = e => {
+      if(projection.classList.contains('expanded')){
+        e.preventDefault()
+        fillWindow(false)
+      }
+    }
     expand.onclick = async () => {
       try {
-        if(document.fullscreenElement === projection) await document.exitFullscreen()
+        if(projection.classList.contains('expanded')) fillWindow(false)
+        else if(document.fullscreenElement === projection) await document.exitFullscreen()
         else if(document.fullscreenEnabled && projection.requestFullscreen) await projection.requestFullscreen()
-        else video.webkitEnterFullscreen()
-      } catch { video.controls = true; bar.hidden = true }
+        else if(video.webkitEnterFullscreen) video.webkitEnterFullscreen()
+        else fillWindow(true)
+      } catch { if(video.isConnected) fillWindow(true) }
     }
     projection.onfullscreenchange = fullscreen
     play.onclick = togglePlay
@@ -255,7 +268,9 @@ if(player && typeof player.showModal === 'function'){
     const video = projection.querySelector('video')
     if(!video) return
     projection.onpointermove = projection.onfocusin = projection.onkeydown = projection.onfullscreenchange = null
-    projection.classList.remove('quiet','waiting')
+    player.oncancel = null
+    player.querySelector('.playerbar').inert = false
+    projection.classList.remove('quiet','waiting','expanded')
     video.remove()
     video.onpause = video.onwaiting = video.oncanplay = video.onerror = null
     video.pause()
