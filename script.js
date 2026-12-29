@@ -505,3 +505,23 @@ if(ticket){
     }
   }
 }
+
+const shelf = document.querySelector('#books')
+if(shelf){
+  const pages = Array.from(shelf.querySelectorAll('article'))
+  const controls = shelf.querySelector('.page-turn')
+  const count = controls.querySelector('.micro')
+  let current = 0
+  function displayPage(){
+    pages.forEach((page,i)=>page.hidden = i!==current)
+    count.textContent = '0'+(current+1)+' / 0'+pages.length
+  }
+  displayPage()
+  controls.hidden = false
+  controls.querySelector('button').onclick = () => {
+    current = (current+1)%pages.length
+    displayPage()
+    if(!reduced.matches) pages[current].animate(
+      [{opacity:0,transform:'translateX(10px)'},{opacity:1,transform:'translateX(0)'}],{duration:320})
+  }
+}

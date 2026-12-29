@@ -512,3 +512,19 @@ footer .row{margin-top:42px}
 #player.solo:has(.expanded) .screen{position:fixed;inset:0;aspect-ratio:auto;z-index:5}
 #player.solo:has(.expanded) .playerbar{visibility:hidden}
 .projection.expanded .movie-controls{padding-bottom:max(5px,env(safe-area-inset-bottom))}
+
+/* Reading notes and the railway platform scene */
+.subtitled{font-size:clamp(13px,1vw,16px);color:#ffb179;max-width:100%}
+.book-leaf{position:relative;background:linear-gradient(90deg,#d9bc91,#f7e8ce 4%,#fff5e3 50%,#f8e9d1);color:#29221b;border-radius:3px 9px 9px 3px;padding:32px clamp(21px,4vw,48px) 12px;box-shadow:0 3px #ab987e,0 6px #ebd5b3,0 12px 30px #0003}
+.book-leaf:before{content:'';position:absolute;top:-3px;right:6%;width:19px;height:40px;background:#a03919;clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%)}
+.book-leaf h3{font:italic clamp(24px,2.1vw,36px)/1.2 Georgia,serif;letter-spacing:-.03em;padding-right:25px}
+.book-leaf p,.station p,.takes dd{font:normal clamp(17px,1.35vw,23px)/1.5 Georgia,serif;letter-spacing:-.01em;opacity:1}
+.page-turn:not([hidden]){display:flex;align-items:center;justify-content:space-between;border-top:1px solid #34261940}
+.page-turn button{min-height:44px;font-size:14px;color:#8a3016;font-weight:bold}
+.page-turn button span{display:inline-block;transition:transform .28s}
+.page-turn button:hover span{transform:translateX(4px)}
+.station{border-left:2px solid var(--accent);padding:10px 0 10px 20px}
+.station .micro{color:#ffad7c}
+.station p{margin:8px 0 0}
+.takes dt{color:#ffad7c;font:italic clamp(21px,1.8vw,30px)/1.3 Georgia,serif}
+.takes dd{margin:5px 0 24px;color:#f5ebdb}
