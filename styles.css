@@ -322,8 +322,13 @@ html:has(#player[open]){overflow:hidden}
     radial-gradient(ellipse 27.778% 19.298% at 70.988% 50.877%,black 22%,transparent);
 }
 .mist.east>div{left:-419.75309%;top:-463.15789%;width:555.55556%;height:789.47368%}
-#weather{min-height:40px;padding:0 6px;letter-spacing:inherit;text-transform:uppercase;white-space:nowrap}
-#weather:hover,#weather:focus-visible{color:#ffb179;text-decoration:underline;text-underline-offset:4px}
+.foot>div{margin-left:auto}
+#weather{flex:none;width:44px;height:44px;margin-left:clamp(8px,2vw,32px);border-radius:50%;border:1px solid #fff7;background:#100c0999}
+#weather svg{display:inline-block;transform:none;margin:0;width:16px;height:16px}
+#weather:not(.paused) path:last-child,#weather.paused path:first-child{display:none}
+#weather:hover,#weather:focus-visible{color:#ffa56e;border-color:var(--accent);box-shadow:0 0 14px #fa804859}
+#weather:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:380px){.foot.micro{font-size:9px}.foot a svg{display:none}}
 @media(max-width:365px){.foot{flex-wrap:wrap;row-gap:6px}.foot svg{display:none}.foot.micro{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.sky,.mist{display:none}}
 .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw 2.4vw}
