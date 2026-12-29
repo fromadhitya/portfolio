@@ -518,10 +518,13 @@ if(shelf){
   }
   displayPage()
   controls.hidden = false
-  controls.querySelector('button').onclick = () => {
-    current = (current+1)%pages.length
+  function turnBookmark(direction){
+    current = (current+direction+pages.length)%pages.length
     displayPage()
     if(!reduced.matches) pages[current].animate(
-      [{opacity:0,transform:'translateX(10px)'},{opacity:1,transform:'translateX(0)'}],{duration:320})
+      [{opacity:0,transform:'translateX('+(direction*10)+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:320})
   }
+  const [previous,next] = controls.querySelectorAll('button')
+  previous.onclick = () => turnBookmark(-1)
+  next.onclick = () => turnBookmark(1)
 }

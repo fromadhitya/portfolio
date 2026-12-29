@@ -528,3 +528,9 @@ footer .row{margin-top:42px}
 .station p{margin:8px 0 0}
 .takes dt{color:#ffad7c;font:italic clamp(21px,1.8vw,30px)/1.3 Georgia,serif}
 .takes dd{margin:5px 0 24px;color:#f5ebdb}
+
+.book-leaf .byline,.book-leaf .original-title{display:block;margin-top:8px;line-height:1.45}
+.book-leaf .original-title{font-size:15px}
+.book-leaf .byline{font-size:15px;color:#903317;font-weight:600}
+.page-turn button:first-child:hover span{transform:translateX(-4px)}
+.page-turn button:focus-visible{outline:2px solid #903317;outline-offset:2px}
