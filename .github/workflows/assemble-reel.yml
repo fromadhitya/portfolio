@@ -1,0 +1,22 @@
+name: Assemble approved showreel
+on:
+  push:
+    branches: [reel-transfer-80bdeb5]
+    paths: ['transfer/*.part']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the MP4 and stage it on this transfer branch only
+        run: |
+          set -eu
+          cat transfer/{0..6}.part > a-look-returned.mp4
+          echo "b62448d56278764a6b82ed0fc3b0f5608dfba2b925a8b3d918319ae93f7cafc2  a-look-returned.mp4" | sha256sum --check
+          git add a-look-returned.mp4
+          git rm transfer/*.part
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Reassemble and verify the approved 1080p showreel"
+          git push origin HEAD:refs/heads/reel-transfer-80bdeb5
