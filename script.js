@@ -159,11 +159,13 @@ if(player && typeof player.showModal === 'function'){
     if(index === active) return
     active = index
     const film = films[index]
+    player.classList.toggle('solo',film.solo)
+    list.hidden = film.solo
     title.textContent = film.name
     player.querySelector('#film-type').textContent = film.info
     direct.href = film.link.href
     player.style.setProperty('--still', 'url("'+film.poster+'")')
-    films.forEach((item,i)=>item.button.setAttribute('aria-pressed',String(i===index)))
+    films.forEach((item,i)=>item.button?.setAttribute('aria-pressed',String(i===index)))
     const frame = document.createElement('iframe')
     frame.title = film.name
     frame.allow = 'fullscreen; picture-in-picture; autoplay'
@@ -190,19 +192,24 @@ if(player && typeof player.showModal === 'function'){
       const card = link.closest('article')
       const name = link.dataset.film || card?.querySelector('h3')?.textContent || 'Showreel'
       const info = card?.querySelector('small')?.textContent || 'Showreel · 01:00'
-      const poster = card?.querySelector('img')?.src || link.querySelector('img')?.src || 'cover.webp'
-      const button = document.createElement('button')
-      const label = document.createElement('span')
-      const image = new Image()
-      image.alt = ''
-      image.loading = 'lazy'
-      image.onerror = () => image.remove()
-      image.src = poster
-      label.textContent = name
-      button.append(image,label)
-      index = films.push({link,id,name,info,poster,button})-1
-      button.onclick = () => show(index)
-      list.append(button)
+      const solo = link.classList.contains('reel-link')
+      const poster = card?.querySelector('img')?.src || 'cover.webp?v=14'
+      const film = {link,id,name,info,poster,solo}
+      index = films.push(film)-1
+      if(!solo){
+        const button = document.createElement('button')
+        const label = document.createElement('span')
+        const image = new Image()
+        image.alt = ''
+        image.loading = 'lazy'
+        image.onerror = () => image.remove()
+        image.src = poster
+        label.textContent = name
+        button.append(image,label)
+        button.onclick = () => show(index)
+        film.button = button
+        list.append(button)
+      }
     }
     link.setAttribute('aria-haspopup','dialog')
     link.addEventListener('click', event => {

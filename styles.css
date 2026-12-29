@@ -479,8 +479,12 @@ footer .row{margin-top:42px}
 }
 
 .reel-link .micro{display:block;font-size:10px;margin-top:5px;letter-spacing:.08em}
-.reel-still{position:relative;display:grid;place-items:center;width:clamp(86px,8vw,140px);aspect-ratio:1.83;overflow:hidden;border:1px solid #fff8;border-radius:4px;background:#111}
-.reel-still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:transform .45s}
-.reel-still svg{position:relative;filter:drop-shadow(0 1px 5px #000);width:25px;height:25px}
-.reel-link:hover .reel-still{color:var(--accent);border-color:currentColor}
-.reel-link:hover img{transform:scale(1.09)}
+/* One tick for each second of the reel. */
+.reel-dial{width:62px;height:62px;flex:none;filter:drop-shadow(0 1px 5px #0005)}
+.reel-dial g{transform-origin:32px 32px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.reel-dial>circle{transition:fill .3s}
+.reel-link:is(:hover,:focus-visible) .reel-dial g{transform:rotate(90deg)}
+.reel-link:is(:hover,:focus-visible) .reel-dial>circle{fill:var(--accent)}
+#player.solo{--rail:0px}
+#player .reel-list[hidden]{display:none}
+#player.solo .loading{background:radial-gradient(ellipse at bottom,#492517,transparent 70%),#091416}
