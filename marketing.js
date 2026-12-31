@@ -69,3 +69,27 @@ if ('IntersectionObserver' in window) {
   }, {threshold:.28})
   document.querySelectorAll('.chart,.production').forEach(el => appear.observe(el))
 }
+
+// Without JS the complete tool collection stays visible.
+const filters = document.querySelector('.filters')
+const grid = document.querySelector('.tool-grid')
+const count = document.querySelector('#tool-count')
+if (filters && grid && count) {
+  const options = [...filters.querySelectorAll('button')]
+  const items = [...grid.querySelectorAll('[data-skill]')]
+  for (const option of options) {
+    option.addEventListener('click', () => {
+      if (option.getAttribute('aria-pressed') === 'true') return
+      for (const button of options) button.setAttribute('aria-pressed', String(button === option))
+      const filter = option.dataset.filter
+      let visible = 0
+      for (const item of items) {
+        item.hidden = filter !== 'all' && item.dataset.skill !== filter
+        if (!item.hidden) visible++
+      }
+      count.textContent = option.textContent + ' · ' + visible + ' tools'
+      grid.classList.add('filtered')
+    })
+  }
+  filters.hidden = false
+}
