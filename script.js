@@ -302,7 +302,7 @@ if(player && typeof player.showModal === 'function'){
     frame.src = 'https://drive.google.com/file/d/'+film.id+'/preview'
     clearTimeout(timer)
     loading.hidden = false
-    loading.textContent = 'Loading film…'
+    loading.textContent = 'Loading short film…'
     timer = setTimeout(()=>loading.textContent='Taking a while? Open in Drive ↗',10000)
     frame.onload = () => {
       if(frame !== projection.firstChild) return
