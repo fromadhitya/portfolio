@@ -5,7 +5,7 @@
 <meta name="description" content="Watch short films by Aravind Adhitya, explore his social campaigns in Chennai and read his fiction and character sketches. Based in Paris.">
 <meta name="theme-color" content="#101a1c">
 <meta property="og:image" content="https://aravindadhitya111.github.io/portfolio/cover.webp?v=14">
-<link rel="stylesheet" href="styles.css?v=30"><script defer src="script.js?v=31"></script><link rel="stylesheet" href="reader.css?v=7"><script defer src="reader.js?v=18"></script></head>
+<link rel="stylesheet" href="styles.css?v=32"><script defer src="script.js?v=31"></script><link rel="stylesheet" href="reader.css?v=7"><script defer src="reader.js?v=18"></script></head>
 <body>
 <div class="focus" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" stroke="currentColor" fill="none" stroke-width="1.6"/></symbol></svg>
@@ -33,16 +33,63 @@
 <div class="intro">
 <h1>Aravind<br>Adhitya<span>.</span></h1>
 <p>Filmmaker, writer &amp; digital marketer</p>
-<a class="play reel-link" data-film="A Look Returned" href="a-look-returned.mp4">
-  <svg class="reel-dial" viewBox="0 0 64 64" aria-hidden="true">
-    <g fill="none" stroke="currentColor">
-      <circle cx="32" cy="32" r="29" pathLength="60" stroke-width="3" stroke-dasharray=".32 .68"/>
-      <path d="M32 3a29 29 0 0 1 29 29" stroke="var(--accent)" stroke-width="4"/>
+<a class="play reel-link" data-film="A Look Returned" href="a-look-returned.mp4" aria-label="Watch showreel — A Look Returned, 1 minute">
+  <svg class="projector" viewBox="0 0 345 92" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="spool-metal" x2=".28" y2="1">
+        <stop stop-color="#fff9dc"/><stop offset=".54" stop-color="#f8e4ba"/><stop offset="1" stop-color="#c59268"/>
+      </linearGradient>
+      <linearGradient id="light-cone">
+        <stop stop-color="#fff2b0"/><stop offset=".22" stop-color="#ffc16c" stop-opacity=".72"/>
+        <stop offset=".85" stop-color="#ffd88a" stop-opacity=".2"/><stop offset="1" stop-color="#fff3cf" stop-opacity=".3"/>
+      </linearGradient>
+      <linearGradient id="screen-ivory" x2="1" y2=".2">
+        <stop stop-color="#fff8d9"/><stop offset=".75" stop-color="#f9eacc"/><stop offset="1" stop-color="#e6c6a5"/>
+      </linearGradient>
+      <radialGradient id="lamp-halo">
+        <stop stop-color="#fffbc4"/><stop offset=".19" stop-color="#ffb544" stop-opacity=".65"/><stop offset="1" stop-color="#ff8335" stop-opacity="0"/>
+      </radialGradient>
+      <g id="spool-face">
+        <circle r="19.6" fill="url(#spool-metal)" stroke="#251d17" stroke-width="1.2"/>
+        <circle r="17.1" fill="none" stroke="#483122" stroke-width=".8"/>
+        <g fill="#291c18">
+          <circle cy="-10.6" r="4.65"/><circle cx="10.08" cy="-3.28" r="4.65"/>
+          <circle cx="6.23" cy="8.57" r="4.65"/><circle cx="-6.23" cy="8.57" r="4.65"/>
+          <circle cx="-10.08" cy="-3.28" r="4.65"/>
+          <circle r="3.85"/>
+        </g>
+        <circle r="1.85" fill="#ff9051"/>
+      </g>
+    </defs>
+    <!-- Lamp, beam and mechanical projector -->
+    <path class="beam" d="M92 48 151 16v70L92 64Z" fill="url(#light-cone)"/>
+    <path d="M92 51 149 28v40L92 61Z" fill="#ffe2a6" opacity=".22"/>
+    <g fill="#211915" stroke="#f9e9c7" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M16 73 12 86h9l5-13m30 0 4 13h9l-5-13"/>
+      <path d="M68 47h12l9-4v26l-9-4H68Z"/>
+      <rect x="88" y="43" width="5" height="26" rx="1.5" fill="#f3c27b"/>
+      <rect x="9" y="32" width="63" height="45" rx="5" fill="#221b18"/>
     </g>
-    <circle cx="32" cy="32" r="23" fill="currentColor"/>
-    <path d="M27 22.5 42 32 27 41.5Z" fill="var(--ink)"/>
+    <rect x="13" y="41" width="55" height="31.5" rx="2.5" fill="url(#spool-metal)"/>
+    <path d="M20 49v15m4-15v15m4-15v15m4-15v15m4-15v15" stroke="#443330" stroke-width="2.25" stroke-linecap="round"/>
+    <circle cx="54" cy="56.5" r="10.3" fill="#28201c"/>
+    <circle class="motor" cx="54" cy="56.5" r="5.6" fill="#f57939"/>
+    <path d="M52.4 54.9l3.2 3.2" stroke="#251d17" stroke-width="1.4"/>
+    <path d="M78 48v16m4-16v16" stroke="#ffc28e" stroke-width=".9"/>
+    <g transform="translate(22 22)"><g class="startup"><use class="spool" href="#spool-face"/></g></g>
+    <g transform="translate(64 22) rotate(24)"><g class="startup"><use class="spool" href="#spool-face"/></g></g>
+    <circle class="lamp" cx="94" cy="56" r="24" fill="url(#lamp-halo)"/>
+    <!-- The illuminated frame doubles as the play target. -->
+    <rect x="142" y="17" width="199" height="68" rx="4" fill="url(#screen-ivory)"/>
+    <path d="M145 21h193M145 81h193" stroke="#9e612e" stroke-width=".65" opacity=".45"/>
+    <circle class="play-disc" cx="173" cy="51" r="19" fill="#f78343"/>
+    <path fill="#251a16" d="M168.5 42.6q0-1.6 1.6-.7l13.2 8.1q1.6 1 0 2l-13.2 8.1q-1.6.9-1.6-.7Z"/>
+    <g fill="#261d18">
+      <text x="202" y="49" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="-.6" font-weight="700">Watch showreel</text>
+      <text x="203" y="65" font-family="'Courier New',monospace" font-size="9.4" font-weight="bold" letter-spacing=".1">A LOOK RETURNED · 01:00</text>
+    </g>
+    <path class="gate" d="M145 85h193" stroke="#ff894a" stroke-width="2.5"/>
   </svg>
-  <span>Watch showreel<span class="micro">A Look Returned · 01:00</span></span>
 </a>
 </div>
 <div class="lens micro">
@@ -65,7 +112,7 @@
 <p>Sheela watches the sky, worried about the rain. Gita, her housekeeper, has other things on her mind. So does Gita’s daughter.</p>
 <a class="play watch-monsoon" href="https://filmfreeway.com/WhispersofMonsoon" target="_blank" rel="noopener"><b>▶</b> Watch on FilmFreeway <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
-<a class="poster-link" href="https://filmfreeway.com/WhispersofMonsoon" target="_blank" rel="noopener" aria-label="Watch Whispers of Monsoon on FilmFreeway"><img loading="lazy" src="monsoon.webp" alt="Whispers of Monsoon poster showing a girl in a red coat descending the steps in the rain"></a>
+<a class="poster-link" href="https://filmfreeway.com/WhispersofMonsoon" target="_blank" rel="noopener" aria-label="Watch Whispers of Monsoon on FilmFreeway"><img loading="lazy" src="monsoon.webp?v=97fb239" alt="Whispers of Monsoon poster showing a girl in a red coat descending the steps in the rain"></a>
 <ul class="festivals" aria-label="Festival screenings and recognition">
 <li><div class="honour"><svg aria-hidden="true" viewBox="0 0 42 46"><use href="#leaves"/></svg><span>Screened</span><svg aria-hidden="true" viewBox="0 0 42 46"><use href="#leaves"/></svg></div><strong>Ooty Short Film Festival</strong><time datetime="2025-10-18">18 October 2025</time></li>
 <li><div class="honour"><svg aria-hidden="true" viewBox="0 0 42 46"><use href="#leaves"/></svg><span>Screened</span><svg aria-hidden="true" viewBox="0 0 42 46"><use href="#leaves"/></svg></div><strong>Paridrishya – International Festival of Short Films and Documentaries</strong><time datetime="2026-01-25">25 January 2026</time></li>
@@ -84,30 +131,30 @@ Pick a short for me</button>
 <div class="timeline" role="group" aria-label="Choose a short film"></div>
 <div class="strip" tabindex="0" aria-label="Selected short films">
 <article id="saayal">
-<div class="art"><span aria-hidden="true">SAAYAL</span><img loading="lazy" alt="Saayal poster showing four men in a tense exchange in a village at sunset" src="saayal.webp?v=713b671" width="1672" height="941"><a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1oImu1UyfYvptXnj4bA9tgefEi6Ml6X3p/view?usp=drive_link" aria-label="Watch Saayal">▶</a></div>
+<div class="art"><span aria-hidden="true">SAAYAL</span><img loading="lazy" alt="Saayal poster showing Bala and Karuppu facing each other in a clearing as three friends look on" src="saayal.webp?v=841b292" width="1672" height="941"><a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1oImu1UyfYvptXnj4bA9tgefEi6Ml6X3p/view?usp=drive_link" aria-label="Watch Saayal">▶</a></div>
 <small>Drama</small><h3>SAAYAL</h3><p>When word gets out that two young people from different castes are in love, a fight breaks out among friends. Soon, the whole village has a stake in who gets to love whom.</p>
 
 </article>
 <article>
-<div class="art"><span aria-hidden="true">LUNCH HOUR</span><img loading="lazy" alt="Lunch Hour artwork" src="https://media.journoportfolio.com/users/400810/images/3a2e80a4-b275-4b0e-a30d-1b6bd5a3f6a7.png"><a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1jOLcAXBY4l1WPeGduvKQBh9v2QDG8brN/view?usp=drive_link" aria-label="Watch Lunch Hour">▶</a></div>
+<div class="art"><span aria-hidden="true">LUNCH HOUR</span><img loading="lazy" alt="Lunch Hour poster showing a man eating alone beneath a tree in a campus courtyard" src="lunch-hour.webp?v=7584b28" width="1672" height="941"><a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1jOLcAXBY4l1WPeGduvKQBh9v2QDG8brN/view?usp=drive_link" aria-label="Watch Lunch Hour">▶</a></div>
 <small>Observational short</small><h3>LUNCH HOUR</h3><p>Everyone gets the same lunch break. Watch what each person does with it.</p>
 
 </article>
 <article>
-<div class="art"><span aria-hidden="true">SHOP LOCAL</span><img loading="lazy" alt="Shop Local short film poster. A shopkeeper hands a customer a bag of groceries at dusk." src="shop-local.webp" width="1672" height="941"><a href="https://filmfreeway.com/projects/3229821" target="_blank" rel="noopener noreferrer" aria-label="Watch Shop Local with subtitles on FilmFreeway (opens in a new tab)">▶</a></div>
+<div class="art"><span aria-hidden="true">SHOP LOCAL</span><img loading="lazy" alt="Shop Local short film poster. A shopkeeper hands a customer a bag of groceries at dusk." src="shop-local.webp?v=7de2d75" width="1672" height="941"><a href="https://filmfreeway.com/projects/3229821" target="_blank" rel="noopener noreferrer" aria-label="Watch Shop Local with subtitles on FilmFreeway (opens in a new tab)">▶</a></div>
 <small>Public service announcement</small><h3>SHOP LOCAL</h3><p>A small favour for the shop down the street. Next time you need something, try there first.</p>
 <a class="ask subtitled" href="https://filmfreeway.com/projects/3229821" target="_blank" rel="noopener noreferrer">Watch with subtitles · FilmFreeway ↗</a>
 
 </article>
 <article id="buckets" tabindex="-1">
-<div class="art"><span aria-hidden="true">BUCKETS</span><img loading="lazy" alt="Buckets short film poster. A line of colourful buckets stretches down a lane from a dripping tap." src="buckets.webp" width="1672" height="941"><a href="https://filmfreeway.com/projects/3232463" target="_blank" rel="noopener noreferrer" aria-label="Watch Buckets with subtitles on FilmFreeway (opens in a new tab)">▶</a></div>
+<div class="art"><span aria-hidden="true">BUCKETS</span><img loading="lazy" alt="Buckets short film poster. A line of colourful buckets stretches down a lane from a dripping tap." src="buckets.webp?v=d114b93" width="1672" height="941"><a href="https://filmfreeway.com/projects/3232463" target="_blank" rel="noopener noreferrer" aria-label="Watch Buckets with subtitles on FilmFreeway (opens in a new tab)">▶</a></div>
 <small>Single take</small><h3>BUCKETS</h3><p>It’s a weekday morning, and everyone needs water. The neighbourhood has to take turns. The camera never cuts.</p>
 <a class="ask subtitled" href="https://filmfreeway.com/projects/3232463" target="_blank" rel="noopener noreferrer">Watch with subtitles · FilmFreeway ↗</a>
 
 </article>
 
 <article>
-<div class="art"><span aria-hidden="true">WATER GUNS</span><img loading="lazy" alt="Water Guns short film poster. An elephant crosses a ridge above a village at sunset." src="water-guns.webp" width="1672" height="941"></div>
+<div class="art"><span aria-hidden="true">WATER GUNS</span><img loading="lazy" alt="Water Guns short film poster. An elephant crosses a ridge above a village at sunset." src="water-guns.webp?v=6e48dc7" width="1672" height="941"></div>
 <small>Documentary · 2018</small><h3>WATER GUNS</h3><p>What does Diwali sound like when the wildlife next door needs quiet? In 2018, I took my phone to a village in the Western Ghats to find out.</p>
 <a class="ask" href="mailto:aravindadhitya@outlook.com?subject=Screening%20request%20Water%20Guns">Request a screening ↗</a>
 

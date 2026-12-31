@@ -38,7 +38,7 @@ i{display:inline-block;background:var(--accent);width:8px;height:8px;border-radi
 .block{padding:8vw var(--pad)}
 h2{font-size:clamp(52px,7vw,138px);font-weight:500}
 .controls{gap:10px}
-.controls button[aria-label="Previous film"] svg{transform:rotate(180deg)}
+.controls button:first-child svg{transform:rotate(180deg)}
 .strip{display:flex;overflow:auto;gap:2vw;scroll-snap-type:x mandatory;margin:24px calc(-1 * var(--pad)) 0;padding:0 var(--pad) 14px;scroll-padding:0 var(--pad);scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .strip article{flex:0 0 39vw;scroll-snap-align:start}
@@ -478,13 +478,27 @@ footer .row{margin-top:42px}
 
 }
 
-.reel-link .micro{display:block;font-size:10px;margin-top:5px;letter-spacing:.08em}
-/* One tick for each second of the reel. */
-.reel-dial{width:62px;height:62px;flex:none;filter:drop-shadow(0 1px 5px #0005)}
-.reel-dial g{transform-origin:32px 32px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.reel-dial>circle{transition:fill .3s}
-.reel-link:is(:hover,:focus-visible) .reel-dial g{transform:rotate(90deg)}
-.reel-link:is(:hover,:focus-visible) .reel-dial>circle{fill:var(--accent)}
+.reel-link{width:min(345px,100%);display:block;touch-action:manipulation;border-radius:4px;transition:transform .28s}
+.reel-link:focus-visible{outline:2px solid var(--light);outline-offset:6px}
+.projector{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 3px 5px #1e0f0b52)}
+.projector .lamp{opacity:.42;transition:opacity .3s}
+.projector .beam{opacity:.65;transition:opacity .4s}
+.projector .play-disc,.projector .motor{transition:fill .3s}
+.projector .gate{transform-origin:145px 85px;transform:scaleX(0);transition:transform .4s}
+.reel-link:is(:hover,:focus-visible,:active) :is(.lamp,.beam){opacity:1}
+.reel-link:is(:hover,:focus-visible,:active) .play-disc{fill:#ff6828}
+.reel-link:is(:hover,:focus-visible,:active) .motor{fill:#ffbb5a}
+.reel-link:is(:hover,:focus-visible,:active) .gate{transform:scaleX(1)}
+@media(prefers-reduced-motion:no-preference){
+  .projector .startup{transform-origin:0 0;animation:thread-film 2.4s cubic-bezier(.15,.55,.3,1) both}
+  .projector .spool{transform-origin:0 0;animation:run-film 3.6s linear infinite paused}
+  .reel-link:is(:hover,:focus-visible,:active) .spool{animation-play-state:running}
+  body:has(#player[open]) .reel-link .spool{animation-play-state:paused}
+  .reel-link:active{transform:scale(.97)}
+  @keyframes thread-film{from{transform:rotate(-144deg)}to{transform:rotate(0deg)}}
+  @keyframes run-film{to{transform:rotate(360deg)}}
+}
+@media(max-width:800px){.reel-link{width:min(310px,100%)}}
 #player.solo{--rail:0px}
 #player .reel-list[hidden]{display:none}
 #player.solo .loading{background:radial-gradient(ellipse at bottom,#492517,transparent 70%),#091416}
