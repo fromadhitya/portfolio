@@ -1,9 +1,10 @@
+const scriptFR = document.documentElement.lang === 'fr';
 if(location.hash === "#marketing" && !document.querySelector("#marketing")) location.replace("marketing.html")
 const menu = document.querySelector('nav')
 const toggle = document.querySelector('#toggle')
 function setMenu(open) {
   toggle.setAttribute('aria-expanded', open)
-  toggle.textContent = open ? 'Close' : 'Menu'
+  toggle.textContent = open ? (scriptFR ? 'Fermer' : 'Close') : 'Menu'
   menu.classList.toggle('open', open)
 }
 document.addEventListener('click', event => {
@@ -83,7 +84,7 @@ const films = [...strip.children]
 let current = -1
 const thumbnails = films.map((film,index) => {
   const button = document.createElement('button')
-  button.setAttribute('aria-label','Select '+film.querySelector('h3').textContent)
+  button.setAttribute('aria-label',(scriptFR ? 'Choisir ' : 'Select ')+film.querySelector('h3').textContent)
   button.textContent = String(index+1).padStart(2,'0')
   const still = film.querySelector('img')?.cloneNode()
   if(still){
@@ -152,7 +153,7 @@ if(player && typeof player.showModal === 'function'){
   function dim(on){
     player.classList.toggle('dim',on)
     lights.setAttribute('aria-pressed',String(on))
-    lights.title = on ? 'Restore the lights' : 'Dim the lights'
+    lights.title = on ? (scriptFR ? 'Rallumer' : 'Restore the lights') : (scriptFR ? 'Tamiser la lumière' : 'Dim the lights')
   }
 
   function playReel(film){
@@ -163,16 +164,16 @@ if(player && typeof player.showModal === 'function'){
     const bar = document.createElement('div')
     bar.className = 'movie-controls'
     bar.innerHTML = `
-      <button type="button" class="transport" aria-label="Play">
+      <button type="button" class="transport" aria-label="${scriptFR ? 'Lire' : 'Play'}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
       </button>
       <span class="elapsed">0:00</span>
-      <input type="range" min="0" max="60" step="0.1" value="0" aria-label="Seek through showreel">
+      <input type="range" min="0" max="60" step="0.1" value="0" aria-label="${scriptFR ? 'Avancer dans la bande démo' : 'Seek through showreel'}">
       <span class="length">1:00</span>
-      <button type="button" class="sound" aria-label="Mute">
+      <button type="button" class="sound" aria-label="${scriptFR ? 'Couper le son' : 'Mute'}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="2,9 6,9 12,4 12,20 6,15 2,15"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path d="m15 9 6 6m-6 0 6-6"/></svg>
       </button>
-      <button type="button" class="expand" aria-label="Enter fullscreen">
+      <button type="button" class="expand" aria-label="${scriptFR ? 'Plein écran' : 'Enter fullscreen'}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/><path d="M9 4v5H3m18 0h-6V4M3 15h6v5m6 0v-5h6"/></svg>
       </button>`
     const play = bar.querySelector('.transport')
@@ -203,11 +204,11 @@ if(player && typeof player.showModal === 'function'){
       seek.style.setProperty('--played',(video.currentTime/duration)*100+'%')
       elapsed.textContent = stamp(Math.floor(video.currentTime))
       length.textContent = stamp(Math.round(duration))
-      seek.setAttribute('aria-valuetext',elapsed.textContent+' of '+length.textContent)
+      seek.setAttribute('aria-valuetext',elapsed.textContent+(scriptFR ? ' sur ' : ' of ')+length.textContent)
     }
     const fullscreen = () => {
       const active = document.fullscreenElement === projection || projection.classList.contains('expanded')
-      state(expand,active,active?'Exit fullscreen':'Enter fullscreen')
+      state(expand,active,active?(scriptFR ? 'Quitter le plein écran' : 'Exit fullscreen'):(scriptFR ? 'Plein écran' : 'Enter fullscreen'))
       wake()
     }
     function fillWindow(on){
@@ -238,7 +239,7 @@ if(player && typeof player.showModal === 'function'){
       else togglePlay()
     }
     sound.onclick = () => { video.muted = !video.muted }
-    video.onvolumechange = () => state(sound,video.muted,video.muted?'Unmute':'Mute')
+    video.onvolumechange = () => state(sound,video.muted,video.muted?(scriptFR ? 'Activer le son' : 'Unmute'):(scriptFR ? 'Couper le son' : 'Mute'))
     seek.oninput = () => { video.currentTime = Number(seek.value); update(); wake() }
     projection.onpointermove = projection.onfocusin = wake
     projection.onkeydown = e => {
@@ -246,7 +247,7 @@ if(player && typeof player.showModal === 'function'){
       wake()
     }
     video.onplay = () => { state(play,true,'Pause'); wake() }
-    video.onpause = () => { state(play,false,'Play'); wake() }
+    video.onpause = () => { state(play,false,(scriptFR ? 'Lire' : 'Play')); wake() }
     video.onended = () => { state(play,false,'Replay'); wake() }
     video.ontimeupdate = video.onloadedmetadata = update
     video.onwaiting = () => projection.classList.add('waiting')
@@ -255,7 +256,7 @@ if(player && typeof player.showModal === 'function'){
       if(!video.isConnected) return
       stopReel()
       loading.hidden = false
-      loading.textContent = 'Playback failed. Open the MP4 above.'
+      loading.textContent = (scriptFR ? 'Lecture impossible. Ouvrez le fichier MP4 ci-dessus.' : 'Playback failed. Open the MP4 above.')
     }
     loading.hidden = true
     projection.classList.add('waiting')
@@ -291,9 +292,9 @@ if(player && typeof player.showModal === 'function'){
     direct.href = film.link.href
     player.style.setProperty('--still', 'url("'+film.poster+'")')
     films.forEach((item,i)=>item.button?.setAttribute('aria-pressed',String(i===index)))
-    direct.querySelector('span').textContent = film.solo ? 'Open MP4' : 'Open in Drive'
-    direct.title = film.solo ? 'Open original MP4' : 'Open in Google Drive'
-    direct.setAttribute('aria-label',direct.title+' in a new tab')
+    direct.querySelector('span').textContent = film.solo ? (scriptFR ? 'Ouvrir le MP4' : 'Open MP4') : (scriptFR ? 'Ouvrir dans Drive' : 'Open in Drive')
+    direct.title = film.solo ? (scriptFR ? 'Ouvrir le MP4 original' : 'Open original MP4') : (scriptFR ? 'Ouvrir dans Google Drive' : 'Open in Google Drive')
+    direct.setAttribute('aria-label',direct.title+(scriptFR ? ' (nouvel onglet)' : ' in a new tab'))
     if(film.solo) return playReel(film)
     const frame = document.createElement('iframe')
     frame.title = film.name
@@ -302,8 +303,8 @@ if(player && typeof player.showModal === 'function'){
     frame.src = 'https://drive.google.com/file/d/'+film.id+'/preview'
     clearTimeout(timer)
     loading.hidden = false
-    loading.textContent = 'Loading short film…'
-    timer = setTimeout(()=>loading.textContent='Taking a while? Open in Drive ↗',10000)
+    loading.textContent = (scriptFR ? 'Chargement du court métrage…' : 'Loading short film…')
+    timer = setTimeout(()=>loading.textContent=(scriptFR ? 'Trop long ? Ouvrir dans Drive ↗' : 'Taking a while? Open in Drive ↗'),10000)
     frame.onload = () => {
       if(frame !== projection.firstChild) return
       clearTimeout(timer)
@@ -320,10 +321,10 @@ if(player && typeof player.showModal === 'function'){
     let index = films.findIndex(f=>f.id===id)
     if(index < 0){
       const card = link.closest('article')
-      const name = link.dataset.film || card?.querySelector('h3')?.textContent || 'Showreel'
-      const info = card?.querySelector('small')?.textContent || 'Showreel · 01:00'
+      const name = link.dataset.film || card?.querySelector('h3')?.textContent || (scriptFR ? 'Bande démo' : 'Showreel')
+      const info = card?.querySelector('small')?.textContent || (scriptFR ? 'Bande démo · 01:00' : 'Showreel · 01:00')
       const solo = link.classList.contains('reel-link')
-      const poster = card?.querySelector('img')?.src || 'cover.webp?v=14'
+      const poster = card?.querySelector('img')?.src || (scriptFR ? '../cover.webp?v=14' : 'cover.webp?v=14')
       const film = {link,id,name,info,poster,solo}
       index = films.push(film)-1
       if(!solo){
@@ -376,8 +377,8 @@ function updateWeather(){
   if(!weatherButton) return
   weatherButton.hidden = reduced.matches
   weatherButton.classList.toggle('paused',weatherPaused)
-  weatherButton.setAttribute('aria-label',weatherPaused ? 'Resume background motion' : 'Pause background motion')
-  weatherButton.title = (weatherPaused ? 'Resume' : 'Pause') + ' wind, clouds, fog and rain'
+  weatherButton.setAttribute('aria-label',weatherPaused ? (scriptFR ? 'Relancer les animations' : 'Resume background motion') : (scriptFR ? 'Suspendre les animations' : 'Pause background motion'))
+  weatherButton.title = (weatherPaused ? (scriptFR ? 'Relancer' : 'Resume') : 'Pause') + (scriptFR ? ' · vent, nuages, brume et pluie' : ' wind, clouds, fog and rain')
   for(const scene of scenes){
     scene.play(scene.visible && !player?.open && !weatherPaused && !document.hidden && !reduced.matches)
   }
@@ -498,7 +499,7 @@ if(ticket){
     const pick = options[Math.floor(Math.random()*options.length)]
     remaining.splice(remaining.indexOf(pick),1)
     title.textContent = pick
-    ticket.setAttribute('aria-label',pick + '. Pick another film')
+    ticket.setAttribute('aria-label',pick + (scriptFR ? '. Choisir un autre film' : '. Pick another film'))
     if(!reduced.matches) {
       title.animate([{opacity:0,transform:'translateY(-12px)'},{opacity:1,transform:'translateY(0)'}],{duration:380})
       ticket.querySelector('b').animate([{transform:'rotate(-180deg)'},{transform:'rotate(0deg)'}],{duration:450})
@@ -528,3 +529,4 @@ if(shelf){
   previous.onclick = () => turnBookmark(-1)
   next.onclick = () => turnBookmark(1)
 }
+

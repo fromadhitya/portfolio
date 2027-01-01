@@ -1,3 +1,4 @@
+const marketingFR = document.documentElement.lang === 'fr';
 // The moving print in the masthead is decorative, independent of the case study data.
 function printWave(ctx, size, phase, tilt) {
   const tau = 2 * Math.PI
@@ -87,9 +88,10 @@ if (filters && grid && count) {
         item.hidden = filter !== 'all' && item.dataset.skill !== filter
         if (!item.hidden) visible++
       }
-      count.textContent = option.textContent + ' · ' + visible + ' tools'
+      count.textContent = option.textContent + ' · ' + visible + (marketingFR ? ' outils' : ' tools')
       grid.classList.add('filtered')
     })
   }
   filters.hidden = false
 }
+

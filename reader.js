@@ -1,3 +1,4 @@
+const readerFR = document.documentElement.lang === 'fr';
 ;(() => {
   const reader = document.querySelector('#reader')
   if(!reader?.showModal) return
@@ -41,7 +42,7 @@
     content.querySelector('.plate').innerHTML=illustration(index)
     book.replaceChildren(content)
     get('source').href=links[index].href
-    get('nextbook').textContent='Read next · '+links[(index+1)%links.length].querySelector('span').textContent+' →'
+    get('nextbook').textContent=(readerFR ? 'Texte suivant · ' : 'Read next · ')+links[(index+1)%links.length].querySelector('span').textContent+' →'
     if(!reader.open) reader.showModal()
     pages.scrollTop=offsets[index]||0
     pages.focus({preventScroll:true})
@@ -69,7 +70,7 @@
       line.textContent = '“' + text.slice(0,text.indexOf('.')+1) + '”'
       get('folio').textContent = '0'+(page+1)+' / 03'
       read.href = links[number-1].href
-      read.textContent = 'Read '+links[number-1].querySelector('span').textContent+' →'
+      read.textContent = (readerFR ? 'Lire ' : 'Read ')+links[number-1].querySelector('span').textContent+' →'
     }
     read.onclick = event => {
       if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -108,3 +109,4 @@
   pages.addEventListener('scroll',()=>{if(reader.open) offsets[current]=pages.scrollTop;update()},{passive:true})
   window.addEventListener('resize',update)
 })()
+
