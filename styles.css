@@ -34,7 +34,7 @@ h1 span{color:var(--accent)}
 .foot{padding:30px 0 4vh}
 .micro,small{font:500 12px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:.075em}
 .foot svg{transform:rotate(90deg);margin-right:7px;width:21px;height:21px}
-i{display:inline-block;background:var(--accent);width:8px;height:8px;border-radius:100%;margin-right:5px}
+.foot i{display:inline-block;background:var(--accent);width:8px;height:8px;border-radius:100%;margin-right:5px}
 .block{padding:8vw var(--pad)}
 h2{font-size:clamp(52px,7vw,138px);font-weight:500}
 .controls{gap:10px}
